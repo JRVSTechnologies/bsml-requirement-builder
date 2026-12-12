@@ -34,6 +34,9 @@ export default function Home() {
             <button className="btn primary" onClick={() => go('qa')}>
               {t('ctaQA')}
             </button>
+            <button className="btn light" onClick={() => go('wireframes')}>
+              {t('navWireframes')}
+            </button>
             <button className="btn light" onClick={() => go('demo')}>
               {t('ctaDemo')}
             </button>

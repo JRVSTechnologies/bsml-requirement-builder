@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { store } from '../storage'
 import { QUESTIONS, type Answerer, type ModuleId, type ParamKey, type Question } from '../data/questions'
+import { SCREEN_QUESTIONS } from '../data/wireframes'
 import { localBackend } from './local'
 import { makeSupabaseBackend } from './supabase'
 import type { Backend, CustomQuestion, Entry, EntryKind, Role, Snapshot } from './types'
@@ -55,7 +56,7 @@ interface Ctx {
   params: Record<ParamKey, ParamValue>
   allEntries: Entry[]
   add: (qid: string, kind: EntryKind, body?: string, value?: number | null) => Promise<void>
-  addQuestion: (module: ModuleId, text: string, answerBy: Answerer) => Promise<void>
+  addQuestion: (module: ModuleId, text: string, answerBy: Answerer, screen?: string) => Promise<void>
 }
 
 const QAContext = createContext<Ctx | null>(null)
@@ -94,6 +95,7 @@ export function QAProvider({ children }: { children: ReactNode }) {
   const questions = useMemo<Question[]>(
     () => [
       ...QUESTIONS,
+      ...SCREEN_QUESTIONS,
       ...snap.questions.map(
         (c: CustomQuestion): Question => ({
           id: c.id,
@@ -102,6 +104,7 @@ export function QAProvider({ children }: { children: ReactNode }) {
           answerBy: c.answer_by,
           priority: 'normal',
           custom: true,
+          screen: c.screen ?? undefined,
         }),
       ),
     ],
@@ -155,13 +158,14 @@ export function QAProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  const addQuestion: Ctx['addQuestion'] = async (module, text, answerBy) => {
+  const addQuestion: Ctx['addQuestion'] = async (module, text, answerBy, screen) => {
     if (!user) return
     const q: CustomQuestion = {
       id: 'custom-' + uid(),
       module,
       text,
       answer_by: answerBy,
+      screen: screen ?? null,
       role: user.role,
       author: user.name,
       created_at: new Date().toISOString(),

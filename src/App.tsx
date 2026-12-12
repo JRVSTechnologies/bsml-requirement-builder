@@ -5,12 +5,13 @@ import type { Role } from './store/types'
 import Home from './pages/Home'
 import QA from './pages/QA'
 import Demo from './pages/Demo'
+import Wireframes from './pages/Wireframes'
 
-export type Route = { page: 'home' | 'qa' | 'demo'; arg?: string }
+export type Route = { page: 'home' | 'qa' | 'wireframes' | 'demo'; arg?: string }
 
 function parseHash(): Route {
   const [page, arg] = location.hash.replace(/^#\/?/, '').split('/')
-  if (page === 'qa' || page === 'demo') return { page, arg }
+  if (page === 'qa' || page === 'demo' || page === 'wireframes') return { page, arg }
   return { page: 'home' }
 }
 
@@ -36,6 +37,7 @@ export default function App() {
   const nav: { id: Route['page']; label: string }[] = [
     { id: 'home', label: t('navHome') },
     { id: 'qa', label: t('navQA') },
+    { id: 'wireframes', label: t('navWireframes') },
     { id: 'demo', label: t('navDemo') },
   ]
 
@@ -82,6 +84,7 @@ export default function App() {
       <main className="main">
         {route.page === 'home' && <Home />}
         {route.page === 'qa' && <QA focus={route.arg} />}
+        {route.page === 'wireframes' && <Wireframes focus={route.arg} />}
         {route.page === 'demo' && <Demo flow={route.arg} />}
       </main>
 

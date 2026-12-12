@@ -4,7 +4,7 @@
 
 import type { Bi } from '../i18n'
 
-export type ModuleId = 'scope' | 'procurement' | 'fuel' | 'approval' | 'fleet' | 'tech' | 'pilot'
+export type ModuleId = 'scope' | 'procurement' | 'fuel' | 'approval' | 'fleet' | 'tech' | 'pilot' | 'screens'
 export type Answerer = 'client' | 'provider' | 'both'
 export type ParamKey =
   | 'approvalThreshold'
@@ -25,6 +25,8 @@ export interface Question {
   /** When set, a numeric answer drives this parameter in the live demo. */
   param?: { key: ParamKey; unit: Bi; default: number }
   custom?: boolean
+  /** Wireframe screen id, for questions about one screen. */
+  screen?: string
 }
 
 export const MODULES: { id: ModuleId; label: Bi }[] = [
@@ -35,6 +37,7 @@ export const MODULES: { id: ModuleId; label: Bi }[] = [
   { id: 'fleet', label: { id: 'Kapal, kru & perangkat', en: 'Vessels, crew & devices' } },
   { id: 'tech', label: { id: 'Teknis & komersial', en: 'Technical & commercial' } },
   { id: 'pilot', label: { id: 'Pilot & keberhasilan', en: 'Pilot & success' } },
+  { id: 'screens', label: { id: 'Layar & wireframe', en: 'Screens & wireframes' } },
 ]
 
 export const QUESTIONS: Question[] = [

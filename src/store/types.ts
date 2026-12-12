@@ -20,6 +20,7 @@ export interface CustomQuestion {
   module: ModuleId
   text: string
   answer_by: Answerer
+  screen?: string | null
   role: Role
   author: string
   created_at: string

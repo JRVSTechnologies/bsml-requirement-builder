@@ -266,8 +266,28 @@ input:focus, textarea:focus, select:focus { outline: 2px solid rgba(52, 99, 255,
 .ln.sensor { background: #0e7490; }
 .ln.exp { background: repeating-linear-gradient(90deg, var(--orange) 0 5px, transparent 5px 9px); }
 
+/* ── Wireframes ──────────────────────── */
+.wf { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
+.wf-side { max-height: calc(100vh - 100px); overflow-y: auto; gap: 10px; }
+.wf-group { display: flex; flex-direction: column; gap: 2px; }
+.wf-group-label { font-family: Oswald, sans-serif; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--grey2); padding: 4px 12px; }
+a.side-item { text-decoration: none; font-size: 14px; }
+a.side-item .num { color: var(--orange); }
+a.side-item.on .num { color: var(--gold); }
+.wf-figure { margin: 0 0 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.wf-img-btn { display: block; width: 100%; border: 0; padding: 0; background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f3f4f7 10px, #f3f4f7 20px); border-radius: 8px; cursor: zoom-in; overflow: auto; }
+.wf-figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 6px 24px rgba(22, 41, 106, 0.12); }
+.wf-figure.phone img { max-height: 640px; width: auto; }
+.wf-figure.zoom .wf-img-btn { cursor: zoom-out; max-height: 80vh; }
+.wf-figure.zoom img { max-width: none; max-height: none; width: auto; }
+.wf-figure figcaption { margin-top: 10px; }
+.wf-qhead { margin: 8px 0 10px; }
+.wf-qhead h3 { margin: 0; }
+.screen-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: #e8eeff; border-radius: 4px; padding: 1px 7px; margin-right: 8px; }
+
 @media (max-width: 1000px) {
-  .hero, .grid2, .qa, .flow-body { grid-template-columns: 1fr; }
+  .hero, .grid2, .qa, .flow-body, .wf { grid-template-columns: 1fr; }
+  .wf-side { max-height: none; flex-direction: column; }
   .side { position: static; flex-direction: row; flex-wrap: wrap; }
   .flow-side { position: static; }
   .nav a { padding: 8px 6px; }
