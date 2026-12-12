@@ -49,7 +49,9 @@ deletes). Add Supabase Auth before real client data goes in.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and deploys to GitHub Pages on push to
+**Netlify**: `netlify.toml` sets the build command (`npm run build`) and publish folder (`dist`). For a manual drag-and-drop deploy, drop the built `dist/` folder, not the repo. Add the Supabase variables under Site configuration › Environment variables for shared mode.
+
+**GitHub Pages**: `.github/workflows/pages.yml` builds and deploys to GitHub Pages on push to
 `main`. Set the two Supabase values as repository variables to enable shared
 mode. The build uses relative paths, so `dist/` also works on S3 or any static host.
 
