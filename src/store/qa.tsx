@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { store } from '../storage'
 import { QUESTIONS, type Answerer, type ModuleId, type ParamKey, type Question } from '../data/questions'
 import { localBackend } from './local'
 import { makeSupabaseBackend } from './supabase'
@@ -28,7 +29,8 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 const backend: Backend = url && key ? makeSupabaseBackend(url, key) : localBackend
 
 function uid() {
-  return crypto.randomUUID()
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
+  return Date.now().toString(36) + Math.random().toString(36).slice(2)
 }
 
 /** Status is derived from the entry log: any answer or reopen resets agreement. */
@@ -63,13 +65,13 @@ export function QAProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [user, setUserState] = useState<User | null>(() => {
-    const raw = localStorage.getItem('bsml.user')
+    const raw = store.get('bsml.user')
     return raw ? (JSON.parse(raw) as User) : null
   })
 
   const setUser = (u: User | null) => {
-    if (u) localStorage.setItem('bsml.user', JSON.stringify(u))
-    else localStorage.removeItem('bsml.user')
+    if (u) store.set('bsml.user', JSON.stringify(u))
+    else store.remove('bsml.user')
     setUserState(u)
   }
 

@@ -1,11 +1,12 @@
 import type { Backend, Snapshot } from './types'
+import { store } from '../storage'
 
 const KEY = 'bsml.qa.v1'
 const EVT = 'bsml-qa-change'
 
 function read(): Snapshot {
   try {
-    const raw = localStorage.getItem(KEY)
+    const raw = store.get(KEY)
     if (raw) return JSON.parse(raw) as Snapshot
   } catch {
     /* ignore corrupt data */
@@ -14,7 +15,7 @@ function read(): Snapshot {
 }
 
 function write(s: Snapshot) {
-  localStorage.setItem(KEY, JSON.stringify(s))
+  store.set(KEY, JSON.stringify(s))
   window.dispatchEvent(new Event(EVT))
 }
 
