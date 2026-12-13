@@ -1,3 +1,4 @@
+import { QA_ENABLED } from '../../features'
 import type { ReactNode } from 'react'
 import { useLang, type Bi } from '../../i18n'
 
@@ -121,6 +122,13 @@ export function Device({ kind, children }: { kind: 'tablet' | 'phone' | 'laptop'
 
 export function ParamTag({ label, value, source, qid }: { label: string; value: string; source: string; qid: string }) {
   const { t } = useLang()
+  if (!QA_ENABLED)
+    return (
+      <span className="param-tag">
+        <span>{label}</span>
+        <b>{value}</b>
+      </span>
+    )
   return (
     <a className={'param-tag ' + source} href={'#/qa/' + qid} title={t('linkToQ')}>
       <span>{label}</span>

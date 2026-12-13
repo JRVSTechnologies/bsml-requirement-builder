@@ -3,6 +3,7 @@ import { useLang } from '../i18n'
 import { SCREENS, SCREEN_GROUPS } from '../data/wireframes'
 import { useQA } from '../store/qa'
 import { AddQuestion, QuestionCard } from './QA'
+import { QA_ENABLED } from '../features'
 
 const img = (id: string) => `./wireframes/${id}.webp`
 
@@ -36,7 +37,7 @@ export default function Wireframes({ focus }: { focus?: string }) {
             {SCREENS.filter((s) => s.group === g.id).map((s) => (
               <a key={s.id} href={'#/wireframes/' + s.id} className={'side-item ' + (s.id === screen.id ? 'on' : '')}>
                 <span>{b(s.title)}</span>
-                <span className="num">{openCount(s.id) || '✓'}</span>
+                {QA_ENABLED && <span className="num">{openCount(s.id) || '✓'}</span>}
               </a>
             ))}
           </div>
@@ -83,6 +84,18 @@ export default function Wireframes({ focus }: { focus?: string }) {
           </figcaption>
         </figure>
 
+        {!QA_ENABLED && screen.questions.length > 0 && (
+          <div className="card wf-points">
+            <h3>{t('wfPoints')}</h3>
+            <ul>
+              {screen.questions.map((q) => (
+                <li key={q.id}>{b(q.text)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {QA_ENABLED && (
+          <>
         <div className="row between wf-qhead">
           <h3>{t('wfQuestions')}</h3>
           {user && (
@@ -105,6 +118,8 @@ export default function Wireframes({ focus }: { focus?: string }) {
         {qs.map((q) => (
           <QuestionCard key={q.id} q={q} open={open === q.id} onToggle={() => setOpen(open === q.id ? null : q.id)} showScreen={false} />
         ))}
+          </>
+        )}
       </section>
     </div>
   )

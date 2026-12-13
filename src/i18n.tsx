@@ -95,9 +95,10 @@ const DICT = {
 
   demoTitle: { id: 'Demo Ops Hub', en: 'Ops Hub demo' },
   demoBody: {
-    id: 'Jalankan alur dari awal sampai akhir. Ambang batas diambil dari jawaban di Tanya jawab, jadi demo berubah begitu kebutuhan disepakati.',
-    en: 'Run each flow end to end. Thresholds come from the Q&A answers, so the demo changes as soon as requirements are agreed.',
+    id: 'Jalankan alur dari awal sampai akhir, dari kapal sampai direksi. Ambang batas di samping adalah asumsi untuk didiskusikan.',
+    en: 'Run each flow end to end, from the vessel to the directors. The thresholds on the side are assumptions to discuss.',
   },
+  wfPoints: { id: 'Poin diskusi untuk layar ini', en: 'Discussion points for this screen' },
   flowProcurement: { id: 'Pengadaan', en: 'Procurement' },
   flowFuel: { id: 'BBM', en: 'Fuel' },
   params: { id: 'Parameter dari Tanya jawab', en: 'Parameters from Q&A' },

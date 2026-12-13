@@ -1,3 +1,4 @@
+import { QA_ENABLED } from '../../features'
 import { useState } from 'react'
 import { useLang } from '../../i18n'
 import { useQA } from '../../store/qa'
@@ -130,7 +131,7 @@ export default function Procurement() {
 
   const side = (
     <div className="card">
-      <h4>{L('Parameter dari Tanya jawab', 'Parameters from Q&A')}</h4>
+      <h4>{QA_ENABLED ? L('Parameter dari Tanya jawab', 'Parameters from Q&A') : L('Asumsi untuk didiskusikan', 'Assumptions to discuss')}</h4>
       <div className="param-tags">
         <ParamTag
           label={L('Batas Dir. Armada', 'Fleet Dir. limit')}
