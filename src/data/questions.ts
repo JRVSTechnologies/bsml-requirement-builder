@@ -147,8 +147,8 @@ export const QUESTIONS: Question[] = [
     priority: 'normal',
     answerBy: 'client',
     text: {
-      id: 'Untuk barang darurat, bolehkah cukup 1 penawaran asalkan direksi menyetujui lewat WhatsApp dan alasannya dicatat?',
-      en: 'For emergency parts, is one quote acceptable if a director approves via WhatsApp and the reason is recorded?',
+      id: 'Untuk barang darurat, bolehkah cukup 1 penawaran asalkan direksi menyetujui lewat Telegram dan alasannya dicatat?',
+      en: 'For emergency parts, is one quote acceptable if a director approves via Telegram and the reason is recorded?',
     },
     assumption: { id: 'Ya.', en: 'Yes.' },
   },
@@ -304,8 +304,8 @@ export const QUESTIONS: Question[] = [
     priority: 'normal',
     answerBy: 'client',
     text: {
-      id: 'Apakah persetujuan lewat tautan WhatsApp diterima oleh auditor dan Dewan Komisaris?',
-      en: 'Are approvals via a WhatsApp link acceptable to auditors and the Board of Commissioners?',
+      id: 'Apakah persetujuan lewat tautan Telegram diterima oleh auditor dan Dewan Komisaris?',
+      en: 'Are approvals via a Telegram link acceptable to auditors and the Board of Commissioners?',
     },
     assumption: {
       id: 'Ya, karena setiap persetujuan tercatat di jejak audit (siapa, kapan, perangkat).',

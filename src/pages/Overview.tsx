@@ -63,8 +63,8 @@ const PAINS: Pain[] = [
       en: 'Key numbers are spread across WhatsApp, Excel and HAF; approvals wait for directors to be in the office.',
     },
     idea: {
-      id: 'Ringkasan di ponsel dan persetujuan sekali ketuk, termasuk lewat WhatsApp, dengan jejak audit lengkap.',
-      en: 'A phone summary and one-tap approvals, including through WhatsApp, with a full audit trail.',
+      id: 'Ringkasan di ponsel dan persetujuan sekali ketuk, termasuk lewat Telegram, dengan jejak audit lengkap.',
+      en: 'A phone summary and one-tap approvals, including through Telegram, with a full audit trail.',
     },
     screen: 'Director-Home',
   },
@@ -90,9 +90,9 @@ const USERS: { title: Bi; body: Bi; screen: string; device: string }[] = [
     device: 'phone',
   },
   {
-    title: { id: 'WhatsApp', en: 'WhatsApp' },
+    title: { id: 'Telegram', en: 'Telegram' },
     body: { id: 'Notifikasi dan aksi sederhana di aplikasi yang sudah dipakai semua orang.', en: 'Alerts and simple actions in the app everyone already uses.' },
-    screen: 'WA-Overview',
+    screen: 'TG-Overview',
     device: 'phone',
   },
 ]

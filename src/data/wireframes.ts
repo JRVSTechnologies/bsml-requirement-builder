@@ -5,7 +5,7 @@
 import type { Bi } from '../i18n'
 import type { Answerer, Question } from './questions'
 
-export type ScreenGroup = 'overview' | 'crew' | 'hq' | 'director' | 'whatsapp' | 'flow'
+export type ScreenGroup = 'overview' | 'crew' | 'hq' | 'director' | 'telegram' | 'flow'
 
 export interface Screen {
   id: string
@@ -23,7 +23,7 @@ export const SCREEN_GROUPS: { id: ScreenGroup; label: Bi }[] = [
   { id: 'crew', label: { id: 'Kru · tablet kapal', en: 'Crew · vessel tablet' } },
   { id: 'hq', label: { id: 'Kantor pusat · laptop', en: 'Head office · laptop' } },
   { id: 'director', label: { id: 'Direksi · ponsel', en: 'Directors · phone' } },
-  { id: 'whatsapp', label: { id: 'WhatsApp', en: 'WhatsApp' } },
+  { id: 'telegram', label: { id: 'Telegram', en: 'Telegram' } },
   { id: 'flow', label: { id: 'Konsep alur', en: 'Flow concepts' } },
 ]
 
@@ -261,30 +261,30 @@ export const SCREENS: Screen[] = [
     ],
   },
   {
-    id: 'WA-Overview',
-    group: 'whatsapp',
+    id: 'TG-Overview',
+    group: 'telegram',
     device: 'canvas',
-    title: { id: 'Cara WhatsApp terhubung ke Ops Hub', en: 'How WhatsApp connects to Ops Hub' },
+    title: { id: 'Cara Telegram terhubung ke Ops Hub', en: 'How Telegram connects to Ops Hub' },
     summary: {
-      id: 'Siapa menerima pesan apa lewat WhatsApp Business, dan tautan mana yang membuka aplikasi.',
-      en: 'Who gets which message over WhatsApp Business, and which links open the app.',
+      id: 'Siapa menerima pesan apa lewat bot Telegram, dan tautan mana yang membuka aplikasi.',
+      en: 'Who gets which message over the Telegram bot, and which links open the app.',
     },
     questions: [
       {
         id: 'number',
         answerBy: 'client',
         text: {
-          id: 'Nomor WhatsApp Business mana yang dipakai: nomor baru atau nomor kantor yang sudah ada?',
-          en: 'Which WhatsApp Business number should be used: a new one or the existing office number?',
+          id: 'Bot Telegram BSML dibuat dengan nama apa, dan siapa yang memegang akun pemiliknya?',
+          en: 'What should the BSML Telegram bot be called, and who holds the owner account?',
         },
       },
     ],
   },
   {
-    id: 'WA-Director',
-    group: 'whatsapp',
+    id: 'TG-Director',
+    group: 'telegram',
     device: 'phone',
-    title: { id: 'Direksi setujui PO lewat WhatsApp', en: 'Director approves PO via WhatsApp' },
+    title: { id: 'Direksi setujui PO lewat Telegram', en: 'Director approves PO via Telegram' },
     summary: {
       id: 'Pesan persetujuan dengan ringkasan dan tombol; keputusan tercatat di jejak audit.',
       en: 'Approval message with a summary and buttons; the decision is recorded in the audit trail.',
@@ -295,20 +295,20 @@ export const SCREENS: Screen[] = [
         id: 'pin',
         answerBy: 'both',
         text: {
-          id: 'Cukup satu ketukan di WhatsApp, atau direksi harus membuka aplikasi dan memasukkan PIN untuk menyetujui?',
-          en: 'Is one tap in WhatsApp enough, or must directors open the app and enter a PIN to approve?',
+          id: 'Cukup satu ketukan di Telegram, atau direksi harus membuka aplikasi dan memasukkan PIN untuk menyetujui?',
+          en: 'Is one tap in Telegram enough, or must directors open the app and enter a PIN to approve?',
         },
       },
     ],
   },
   {
-    id: 'WA-Crew',
-    group: 'whatsapp',
+    id: 'TG-Crew',
+    group: 'telegram',
     device: 'phone',
     title: { id: 'Kru kirim foto BDN', en: 'Crew sends BDN photo' },
     summary: {
-      id: 'Cadangan bila tablet tidak bisa dipakai: kru mengirim foto BDN lewat WhatsApp dan sistem membacanya.',
-      en: 'Fallback when the tablet is unavailable: crew send the BDN photo over WhatsApp and the system reads it.',
+      id: 'Cadangan bila tablet tidak bisa dipakai: kru mengirim foto BDN lewat Telegram dan sistem membacanya.',
+      en: 'Fallback when the tablet is unavailable: crew send the BDN photo over Telegram and the system reads it.',
     },
     demo: 'fuel',
     questions: [
@@ -316,15 +316,15 @@ export const SCREENS: Screen[] = [
         id: 'fallback',
         answerBy: 'client',
         text: {
-          id: 'Bolehkah kru mengirim dokumen lewat WhatsApp pribadi bila tablet rusak? Siapa yang memverifikasi?',
-          en: 'May crew send documents from personal WhatsApp if the tablet breaks? Who verifies them?',
+          id: 'Bolehkah kru mengirim dokumen lewat Telegram pribadi bila tablet rusak? Siapa yang memverifikasi?',
+          en: 'May crew send documents from personal Telegram if the tablet breaks? Who verifies them?',
         },
       },
     ],
   },
   {
-    id: 'WA-Agent',
-    group: 'whatsapp',
+    id: 'TG-Agent',
+    group: 'telegram',
     device: 'phone',
     title: { id: 'Agen unggah DO', en: 'Agent uploads DO' },
     summary: {

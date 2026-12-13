@@ -162,7 +162,7 @@ export default function Fuel() {
     case 1:
       screen = (
         <Device kind="phone">
-          <div className="wa-head">WhatsApp · Muhammad Iqbal</div>
+          <div className="wa-head">Telegram · Muhammad Iqbal</div>
           <div className="wa-msg in">
             <b>{L('Persetujuan pembelian BBM', 'Fuel purchase approval')}</b>
             <div>TB BSM 05 · {s.order} KL · PT Pertamina Patra Niaga</div>
