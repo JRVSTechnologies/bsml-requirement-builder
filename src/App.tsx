@@ -5,12 +5,15 @@ import type { Role } from './store/types'
 import Home from './pages/Home'
 import QA from './pages/QA'
 import Demo from './pages/Demo'
+import Wireframes from './pages/Wireframes'
+import Overview from './pages/Overview'
+import { QA_ENABLED } from './features'
 
-export type Route = { page: 'home' | 'qa' | 'demo'; arg?: string }
+export type Route = { page: 'home' | 'qa' | 'wireframes' | 'demo'; arg?: string }
 
 function parseHash(): Route {
   const [page, arg] = location.hash.replace(/^#\/?/, '').split('/')
-  if (page === 'qa' || page === 'demo') return { page, arg }
+  if ((page === 'qa' && QA_ENABLED) || page === 'demo' || page === 'wireframes') return { page, arg }
   return { page: 'home' }
 }
 
@@ -35,7 +38,8 @@ export default function App() {
 
   const nav: { id: Route['page']; label: string }[] = [
     { id: 'home', label: t('navHome') },
-    { id: 'qa', label: t('navQA') },
+    ...(QA_ENABLED ? [{ id: 'qa' as const, label: t('navQA') }] : []),
+    { id: 'wireframes', label: t('navWireframes') },
     { id: 'demo', label: t('navDemo') },
   ]
 
@@ -55,10 +59,12 @@ export default function App() {
             ))}
           </nav>
           <div className="topbar-right">
+            {QA_ENABLED && (
             <span className={'sync ' + mode} title={mode === 'local' ? t('storageLocal') : ''}>
               {mode === 'local' ? t('storageLocalShort') : t('storageShared')}
             </span>
-            {user && (
+            )}
+            {QA_ENABLED && user && (
               <button className="who" onClick={() => setPicking(true)}>
                 <span className={'role-dot ' + user.role} />
                 {user.name}
@@ -76,16 +82,17 @@ export default function App() {
         </div>
       </header>
 
-      {mode === 'local' && <div className="banner">{t('storageLocal')}</div>}
-      {error && <div className="banner error">{error}</div>}
+      {QA_ENABLED && mode === 'local' && <div className="banner">{t('storageLocal')}</div>}
+      {QA_ENABLED && error && <div className="banner error">{error}</div>}
 
       <main className="main">
-        {route.page === 'home' && <Home />}
+        {route.page === 'home' && (QA_ENABLED ? <Home /> : <Overview />)}
         {route.page === 'qa' && <QA focus={route.arg} />}
+        {route.page === 'wireframes' && <Wireframes focus={route.arg} />}
         {route.page === 'demo' && <Demo flow={route.arg} />}
       </main>
 
-      {(!user || picking) && (
+      {QA_ENABLED && (!user || picking) && (
         <RolePicker
           initial={user ?? undefined}
           onCancel={user ? () => setPicking(false) : undefined}

@@ -19,6 +19,7 @@ create table if not exists public.qa_questions (
   module text not null,
   text text not null,
   answer_by text not null check (answer_by in ('client', 'provider', 'both')),
+  screen text,
   role text not null check (role in ('client', 'provider')),
   author text not null,
   created_at timestamptz not null default now()

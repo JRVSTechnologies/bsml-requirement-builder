@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
+import { store } from './storage'
 
 export type Lang = 'id' | 'en'
 export type Bi = { id: string; en: string }
@@ -7,6 +8,18 @@ const DICT = {
   appTitle: { id: 'BSML Ops Hub · Kebutuhan', en: 'BSML Ops Hub · Requirements' },
   navHome: { id: 'Beranda', en: 'Home' },
   navQA: { id: 'Tanya jawab', en: 'Q&A' },
+  navWireframes: { id: 'Wireframe', en: 'Wireframes' },
+  seeWireframe: { id: 'Lihat wireframe', en: 'See wireframe' },
+  wfTitle: { id: 'Wireframe Ops Hub', en: 'Ops Hub wireframes' },
+  wfBody: {
+    id: 'Draf layar pertama. Periksa tiap layar dan beri tahu apa yang kurang, salah, atau perlu konteks tambahan.',
+    en: 'First draft of the screens. Review each one and say what is missing, wrong, or needs more context.',
+  },
+  wfTryDemo: { id: 'Coba di demo', en: 'Try it in the demo' },
+  wfOpen: { id: 'Buka ukuran penuh', en: 'Open full size' },
+  wfQuestions: { id: 'Pertanyaan untuk layar ini', en: 'Questions for this screen' },
+  wfAddQ: { id: 'Tambah pertanyaan atau catatan', en: 'Add a question or note' },
+  wfDraft: { id: 'Draf 1 · 11 Des 2026 · nama kapal dan angka adalah contoh', en: 'Draft 1 · 11 Dec 2026 · vessel names and figures are samples' },
   navDemo: { id: 'Demo langsung', en: 'Live demo' },
   roleClient: { id: 'Klien (BSML)', en: 'Client (BSML)' },
   roleProvider: { id: 'Penyedia', en: 'Provider' },
@@ -82,9 +95,10 @@ const DICT = {
 
   demoTitle: { id: 'Demo Ops Hub', en: 'Ops Hub demo' },
   demoBody: {
-    id: 'Jalankan alur dari awal sampai akhir. Ambang batas diambil dari jawaban di Tanya jawab, jadi demo berubah begitu kebutuhan disepakati.',
-    en: 'Run each flow end to end. Thresholds come from the Q&A answers, so the demo changes as soon as requirements are agreed.',
+    id: 'Jalankan alur dari awal sampai akhir, dari kapal sampai direksi. Ambang batas di samping adalah asumsi untuk didiskusikan.',
+    en: 'Run each flow end to end, from the vessel to the directors. The thresholds on the side are assumptions to discuss.',
   },
+  wfPoints: { id: 'Poin diskusi untuk layar ini', en: 'Discussion points for this screen' },
   flowProcurement: { id: 'Pengadaan', en: 'Procurement' },
   flowFuel: { id: 'BBM', en: 'Fuel' },
   params: { id: 'Parameter dari Tanya jawab', en: 'Parameters from Q&A' },
@@ -109,9 +123,9 @@ interface Ctx {
 const LangContext = createContext<Ctx | null>(null)
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem('bsml.lang') as Lang) || 'id')
+  const [lang, setLangState] = useState<Lang>(() => (store.get('bsml.lang') as Lang) || 'id')
   const setLang = (l: Lang) => {
-    localStorage.setItem('bsml.lang', l)
+    store.set('bsml.lang', l)
     document.documentElement.lang = l
     setLangState(l)
   }

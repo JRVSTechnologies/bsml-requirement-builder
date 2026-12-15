@@ -1,3 +1,4 @@
+import { QA_ENABLED } from '../../features'
 import { useState } from 'react'
 import { useLang } from '../../i18n'
 import { useQA } from '../../store/qa'
@@ -130,7 +131,7 @@ export default function Procurement() {
 
   const side = (
     <div className="card">
-      <h4>{L('Parameter dari Tanya jawab', 'Parameters from Q&A')}</h4>
+      <h4>{QA_ENABLED ? L('Parameter dari Tanya jawab', 'Parameters from Q&A') : L('Asumsi untuk didiskusikan', 'Assumptions to discuss')}</h4>
       <div className="param-tags">
         <ParamTag
           label={L('Batas Dir. Armada', 'Fleet Dir. limit')}
@@ -249,7 +250,7 @@ export default function Procurement() {
             <button
               className="btn primary"
               disabled={s.vendors.length < need}
-              onClick={() => advance('hq', 'Dewi (Pengadaan)', L(`RFQ dikirim ke ${s.vendors.length} vendor via WhatsApp`, `RFQ sent to ${s.vendors.length} vendors via WhatsApp`), 2)}
+              onClick={() => advance('hq', 'Dewi (Pengadaan)', L(`RFQ dikirim ke ${s.vendors.length} vendor via Telegram`, `RFQ sent to ${s.vendors.length} vendors via Telegram`), 2)}
             >
               {L('Kirim RFQ', 'Send RFQ')}
             </button>
@@ -261,7 +262,7 @@ export default function Procurement() {
     case 2:
       screen = (
         <Device kind="phone">
-          <div className="wa-head">WhatsApp · Ops Hub BSML</div>
+          <div className="wa-head">Telegram · Ops Hub BSML</div>
           {quotes.map((q) => (
             <div key={q.vi} className="wa-msg in">
               <b>{q.name}</b>
@@ -344,7 +345,7 @@ export default function Procurement() {
         <div className="row gap wrap center">
           {approvers.map((a) => (
             <Device key={a.key} kind="phone">
-              <div className="wa-head">WhatsApp · {a.name}</div>
+              <div className="wa-head">Telegram · {a.name}</div>
               <div className="wa-msg in">
                 <b>{L('Persetujuan PO', 'PO approval')}</b>
                 <div>

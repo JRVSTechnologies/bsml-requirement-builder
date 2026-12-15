@@ -3,6 +3,7 @@ import { useLang } from '../i18n'
 import { MODULES, type Answerer, type ModuleId, type Question } from '../data/questions'
 import { useQA, type Status } from '../store/qa'
 import type { EntryKind } from '../store/types'
+import { screenTitle } from '../data/wireframes'
 
 export default function QA({ focus }: { focus?: string }) {
   const { t, b } = useLang()
@@ -27,7 +28,7 @@ export default function QA({ focus }: { focus?: string }) {
       questions.filter((q) => {
         if (mod !== 'all' && q.module !== mod) return false
         if (status !== 'all' && state(q.id).status !== status) return false
-        if (query && !b(q.text).toLowerCase().includes(query.toLowerCase())) return false
+        if (query && !(b(q.text) + ' ' + b(q.screen ? screenTitle(q.screen) : undefined)).toLowerCase().includes(query.toLowerCase())) return false
         return true
       }),
     [questions, mod, status, query, state, b],
@@ -135,7 +136,17 @@ function StatusBadge({ s }: { s: Status }) {
   )
 }
 
-function QuestionCard({ q, open, onToggle }: { q: Question; open: boolean; onToggle: () => void }) {
+export function QuestionCard({
+  q,
+  open,
+  onToggle,
+  showScreen = true,
+}: {
+  q: Question
+  open: boolean
+  onToggle: () => void
+  showScreen?: boolean
+}) {
   const { t, b, lang } = useLang()
   const { state, add, user, params } = useQA()
   const s = state(q.id)
@@ -166,7 +177,10 @@ function QuestionCard({ q, open, onToggle }: { q: Question; open: boolean; onTog
     <article id={'q-' + q.id} className={'qcard ' + (open ? 'open' : '')}>
       <button className="qhead" onClick={onToggle} aria-expanded={open}>
         <StatusBadge s={s.status} />
-        <span className="qtext">{b(q.text)}</span>
+        <span className="qtext">
+          {q.screen && showScreen && <span className="screen-tag">{b(screenTitle(q.screen))}</span>}
+          {b(q.text)}
+        </span>
         <span className="qmeta">
           {q.priority === 'high' && <span className="tag gold">{t('priorityHigh')}</span>}
           {q.param && <span className="tag blue">{t('drivesDemo')}</span>}
@@ -185,6 +199,7 @@ function QuestionCard({ q, open, onToggle }: { q: Question; open: boolean; onTog
         <div className="qbody">
           <div className="row gap wrap small muted">
             <span>{answerByLabel}</span>
+            {q.screen && showScreen && <a href={'#/wireframes/' + q.screen}>{t('seeWireframe')} →</a>}
           </div>
           {q.assumption && (
             <div className="assumption">
@@ -286,14 +301,16 @@ function QuestionCard({ q, open, onToggle }: { q: Question; open: boolean; onTog
   )
 }
 
-function AddQuestion({
+export function AddQuestion({
   defaultModule,
   onSave,
   onCancel,
+  lockModule,
 }: {
   defaultModule: ModuleId
   onSave: (m: ModuleId, text: string, by: Answerer) => void
   onCancel: () => void
+  lockModule?: boolean
 }) {
   const { t, b } = useLang()
   const [m, setM] = useState<ModuleId>(defaultModule)
@@ -312,7 +329,7 @@ function AddQuestion({
         <textarea autoFocus rows={2} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
       <div className="row gap wrap">
-        <label className="field inline">
+        {!lockModule && <label className="field inline">
           <span>{t('module')}</span>
           <select value={m} onChange={(e) => setM(e.target.value as ModuleId)}>
             {MODULES.map((x) => (
@@ -321,7 +338,7 @@ function AddQuestion({
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         <label className="field inline">
           <span>{t('whoAnswers')}</span>
           <select value={by} onChange={(e) => setBy(e.target.value as Answerer)}>

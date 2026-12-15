@@ -1,3 +1,4 @@
+import { QA_ENABLED } from '../../features'
 import type { ReactNode } from 'react'
 import { useLang, type Bi } from '../../i18n'
 
@@ -6,8 +7,8 @@ export type Lane = 'crew' | 'hq' | 'director' | 'vendor' | 'system'
 export const LANES: Record<Lane, { label: Bi; device: Bi }> = {
   crew: { label: { id: 'Kru kapal', en: 'Vessel crew' }, device: { id: 'Tablet kapal', en: 'Vessel tablet' } },
   hq: { label: { id: 'Kantor pusat', en: 'Head office' }, device: { id: 'Laptop', en: 'Laptop' } },
-  director: { label: { id: 'Direksi', en: 'Directors' }, device: { id: 'Ponsel · WhatsApp', en: 'Phone · WhatsApp' } },
-  vendor: { label: { id: 'Vendor / agen', en: 'Vendor / agent' }, device: { id: 'Tautan WhatsApp', en: 'WhatsApp link' } },
+  director: { label: { id: 'Direksi', en: 'Directors' }, device: { id: 'Ponsel · Telegram', en: 'Phone · Telegram' } },
+  vendor: { label: { id: 'Vendor / agen', en: 'Vendor / agent' }, device: { id: 'Bot Telegram', en: 'Telegram bot' } },
   system: { label: { id: 'Sistem', en: 'System' }, device: { id: 'Ops Hub · HAF', en: 'Ops Hub · HAF' } },
 }
 
@@ -121,6 +122,13 @@ export function Device({ kind, children }: { kind: 'tablet' | 'phone' | 'laptop'
 
 export function ParamTag({ label, value, source, qid }: { label: string; value: string; source: string; qid: string }) {
   const { t } = useLang()
+  if (!QA_ENABLED)
+    return (
+      <span className="param-tag">
+        <span>{label}</span>
+        <b>{value}</b>
+      </span>
+    )
   return (
     <a className={'param-tag ' + source} href={'#/qa/' + qid} title={t('linkToQ')}>
       <span>{label}</span>
